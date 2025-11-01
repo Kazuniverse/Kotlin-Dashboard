@@ -12,12 +12,6 @@ import androidx.core.view.WindowInsetsCompat
 
 class MainActivity : AppCompatActivity() {
 
-    var angka: Int = 0
-
-    fun Hitung() {
-        angka++
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -34,10 +28,14 @@ class MainActivity : AppCompatActivity() {
         val numView: TextView = findViewById(R.id.text_value)
         val btnInc: Button = findViewById(R.id.btn_count)
         val editText: EditText = findViewById(R.id.input_text)
+        val editTitle = findViewById<EditText>(R.id.input_title)
+        val judul = findViewById<TextView>(R.id.textView)
 
         btnInc.setOnClickListener {
-            val text: String = editText.text.toString()
-            Toast.makeText(applicationContext, text, Toast.LENGTH_SHORT).show()
+            val title = editTitle.text.toString()
+            judul.text = title;
+            val text = editText.text.toString()
+            numView.text = text;
         }
     }
 }
