@@ -10,8 +10,10 @@ import android.widget.Button
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import com.example.kotlinpertama.fragment.FirstFragment
 
 class SecondActivity : AppCompatActivity() {
+    private var ikiString = "Akulah sang prabu siliwangi"
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -22,8 +24,18 @@ class SecondActivity : AppCompatActivity() {
             insets
         }
 
+        changeFrag()
         sending()
         to_article()
+    }
+
+    @SuppressLint("CommitTransaction")
+    fun changeFrag() {
+        val transaction = supportFragmentManager.beginTransaction()
+        val firstFragment = FirstFragment.newInstance(ikiString)
+
+        transaction.replace(R.id.frag_conta, firstFragment)
+        transaction.commit()
     }
 
     fun to_article() {
